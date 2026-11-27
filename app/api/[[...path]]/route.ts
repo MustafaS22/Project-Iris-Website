@@ -1,3 +1,4 @@
+import { isSharedVoice, sharedVoice } from '../../../lib/shared-voice';
 import { env } from 'cloudflare:workers';
 import { admin, configured, cookie } from '../../../lib/auth';
 import { PART_SIZE, releaseFields, sameOrigin, validDmgFooter } from '../../../lib/release-policy';
@@ -18,6 +19,7 @@ async function current(platform='macos') { return env.DB ? await env.DB.prepare(
 function publicRelease(release:any) { return {id:release.id,version:release.version.replace(/^windows-/,''),platform:isWindows(release.version)?'windows':'macos',minimum:release.minimum,size:release.size,created:release.created,notes:release.notes,url:'/api/download/'+encodeURIComponent(release.id),builtin:false,active:release.active===1}; }
 async function handle(request:Request) {
  const url=new URL(request.url), path=url.pathname.slice(5).split('/').filter(Boolean), method=request.method;
+ if(method==='POST' && path.length===2 && path[0]==='voice' && isSharedVoice(path[1])) return sharedVoice(request,env,path[1]);
  if(method==='GET' && path.join('/')==='appcast') {
   const release=await current(),object=release?await env.BUCKET?.head(release.key):null;
   if(release&&!object)return json({error:'Update storage is temporarily unavailable.'},503);
