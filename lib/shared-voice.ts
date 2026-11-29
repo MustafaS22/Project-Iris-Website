@@ -1,22 +1,34 @@
 interface VoiceEnvironment {
  DB?: D1Database;
  FISH_API_KEY?: string;
+ FISH_SECONDARY_API_KEY?: string;
  FISH_VOICE_ID?: string;
 }
 const additionalVoices = {
  ananya: '4c7e69d6cdd84c028eb48e6ebc9b40ad',
  tamanna: '2b0810dbcafd4c3c96caf81b8337d301',
 } as const;
+const secondaryVoices = {
+ surya: '2b76284487a844e98d56bb834ddce99e',
+ kratos: 'b56bd7aa995f4a8dacd66764bad7a6f8',
+} as const;
+
+function isSecondaryVoice(slug: string): slug is keyof typeof secondaryVoices {
+ return Object.hasOwn(secondaryVoices, slug);
+}
 
 export function isSharedVoice(slug: string): slug is SharedVoice {
- return slug === 'simonne' || Object.hasOwn(additionalVoices, slug);
+ return slug === 'simonne' || Object.hasOwn(additionalVoices, slug) || isSecondaryVoice(slug);
 }
-type SharedVoice = 'simonne' | keyof typeof additionalVoices;
+type SharedVoice = 'simonne' | keyof typeof additionalVoices | keyof typeof secondaryVoices;
 
 const failure = (error: string, status: number) => Response.json({error}, {status, headers: {'Cache-Control':'no-store'}});
 export async function sharedVoice(request: Request, env: VoiceEnvironment, voice: SharedVoice = 'simonne'): Promise<Response> {
- const referenceID = voice === 'simonne' ? env.FISH_VOICE_ID : additionalVoices[voice];
- if (!env.DB || !env.FISH_API_KEY || !referenceID) return failure('The selected voice is temporarily unavailable.',503);
+ const apiKey = isSecondaryVoice(voice) ? env.FISH_SECONDARY_API_KEY : env.FISH_API_KEY;
+ const referenceID = isSecondaryVoice(voice)
+  ? secondaryVoices[voice]
+  : voice === 'simonne' ? env.FISH_VOICE_ID : additionalVoices[voice];
+ if (!env.DB || !env.FISH_API_KEY || !apiKey || !referenceID) return failure('The selected voice is temporarily unavailable.',503);
  const reader = request.body?.getReader();
  if (!reader) return failure('A message is required.',400);
  let total = 0;
@@ -56,7 +68,7 @@ export async function sharedVoice(request: Request, env: VoiceEnvironment, voice
  try {
   upstream = await fetch('https://api.fish.audio/v1/tts',{
    method:'POST',
-   headers:{'Authorization':'Bearer '+env.FISH_API_KEY,'Content-Type':'application/json','model':'s2.1-pro-free'},
+   headers:{'Authorization':'Bearer '+apiKey,'Content-Type':'application/json','model':'s2.1-pro-free'},
    body:JSON.stringify({text:text.trim(),reference_id:referenceID,format,sample_rate:format === 'pcm' ? 24000 : 44100,latency:'normal',normalize:true}),
    signal:AbortSignal.any([request.signal,AbortSignal.timeout(60000)])
   });
