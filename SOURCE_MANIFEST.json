@@ -114,7 +114,7 @@
     "lib/connectors.ts": "1c93d747e384c8e17e3e3dd5361b24412babf5eba2a11d2ae7a75f4e0924112c",
     "lib/platform.ts": "c3dd60ec5c0ffa069ef891aa3472d73fff311918b4ab16233c886d8f019e3bea",
     "lib/release-policy.ts": "963be6ce1cd18e91fac3ea8efe9d8815f48bfacf6ce0d32ad0e870c44cee1028",
-    "lib/shared-voice.ts": "3254458a6461df48091f87b1af65216aa24f7d77920ca1e69a099ca1312bf4be",
+    "lib/shared-voice.ts": "81b242f39a049c1e7b3d1b4ff3129aa07a7ba6055c9e4fc96279e9a31e57b2de",
     "lib/utils.ts": "53f3d3d070f0a9082934da25b875f9499855c2b0693868dd28be8c23d8730f68",
     "next.config.ts": "614bce25b089c3f19b1e17a6346c74b858034040154c6621e7d35303004767cc",
     "package-lock.json": "eedaeab6870c0f70f9db869fcaa24abae9b0f945cbc9acb8a43b6e7ed6bcbfca",

@@ -10,6 +10,7 @@ const additionalVoices = {
 } as const;
 const secondaryVoices = {
  surya: '2b76284487a844e98d56bb834ddce99e',
+ 'surya-old': 'f1c4520623f2495a91a5deed83d799f9',
  kratos: 'b56bd7aa995f4a8dacd66764bad7a6f8',
 } as const;
 
