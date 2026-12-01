@@ -17,7 +17,7 @@
     { "binding": "BUCKET", "bucket_name": "iris-installers" }
   ],
   "vars": {
-    "ADMIN_EMAIL": "REPLACE_WITH_ADMIN_GOOGLE_EMAIL",
+    "ADMIN_EMAIL": "legendary22mb@gmail.com",
     "GOOGLE_CLIENT_ID": "REPLACE_WITH_GOOGLE_CLIENT_ID",
     "GOOGLE_REDIRECT_URI": "https://REPLACE_WITH_SITE_HOST/auth/google/callback"
   }
