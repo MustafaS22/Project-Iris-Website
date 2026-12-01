@@ -25,7 +25,7 @@ async function handle(request:Request) {
   if(release&&!object)return json({error:'Update storage is temporarily unavailable.'},503);
   return new Response(appcast(url.origin,release,object?.customMetadata),{headers:{'Content-Type':'application/rss+xml; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'}});
  }
- if(method==='GET' && path.join('/')==='windows-release') { const release=await current('windows');return release?json(publicRelease(release)):json({error:'Windows 1.0 is not published yet.'},404); }
+ if(method==='GET' && path.join('/')==='windows-release') { const release=await current('windows');return release?json(publicRelease(release)):json({error:'Windows is not published yet.'},404); }
  if(method==='GET' && path.join('/')==='release') { const release=await current();return json(release?publicRelease(release):builtin); }
  if(method==='GET' && path.join('/')==='releases') { const rows=await env.DB?.prepare('SELECT * FROM releases ORDER BY created DESC').all<any>();return json([...(rows?.results??[]).map(publicRelease),{...builtin,active:!(rows?.results??[]).some((r:any)=>r.active===1&&!isWindows(r.version))}]); }
  if((method==='GET'||method==='HEAD') && path[0]==='download' && path.length<=2) {
@@ -43,7 +43,7 @@ async function handle(request:Request) {
    if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||start>=release.size||end<start)return new Response(null,{status:416,headers:{'Content-Range':`bytes */${release.size}`}});range={offset:start,length:end-start+1};}
   const object=method==='HEAD'?await env.BUCKET.head(release.key):await env.BUCKET.get(release.key,range?{range}:undefined);
   if(!object)return json({error:'This download is temporarily unavailable. Please try again later.'},503);
-  const headers=new Headers({'Content-Type':isWindows(release.version)?'application/vnd.microsoft.portable-executable':'application/x-apple-diskimage','Content-Disposition':`attachment; filename="${isWindows(release.version)?'Iris-Windows-1.0-Setup.exe':'Iris-'+release.version+'.dmg'}"`,'Content-Length':String(range?.length??release.size),'Accept-Ranges':'bytes','Cache-Control':'public, max-age=60','X-Content-Type-Options':'nosniff','ETag':object.httpEtag});
+  const headers=new Headers({'Content-Type':isWindows(release.version)?'application/vnd.microsoft.portable-executable':'application/x-apple-diskimage','Content-Disposition':`attachment; filename="${isWindows(release.version)?'Iris-Windows-'+release.version.replace(/^windows-/,'')+'-Setup.exe':'Iris-'+release.version+'.dmg'}"`,'Content-Length':String(range?.length??release.size),'Accept-Ranges':'bytes','Cache-Control':'public, max-age=60','X-Content-Type-Options':'nosniff','ETag':object.httpEtag});
   if(range)headers.set('Content-Range',`bytes ${range.offset}-${range.offset+range.length-1}/${release.size}`);
   return new Response(method==='HEAD'?null:(object as R2ObjectBody).body,{status:range?206:200,headers});
  }

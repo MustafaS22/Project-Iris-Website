@@ -4,8 +4,8 @@ export function releaseFields(value: any) {
  if (value.platform !== undefined && value.platform !== 'macos' && value.platform !== 'windows') throw new Error('Choose macOS or Windows.');
  const platform = value.platform === 'windows' ? 'windows' : 'macos';
  const inputVersion = String(value.version ?? '').trim();
- if(platform === 'windows' && !['1.0','1.0.0'].includes(inputVersion)) throw new Error('Enter Windows version 1.0; this edition is frozen.');
- const version = platform === 'windows' ? 'windows-1.0' : inputVersion;
+ if(platform === 'windows' && !/^\d{1,2}\.\d{1,2}(\.\d{1,2})?$/.test(inputVersion)) throw new Error('Enter a Windows version such as 1.0 or 2.0.');
+ const version = platform === 'windows' ? 'windows-' + inputVersion.replace(/^(\d+\.\d+)\.0$/, '$1') : inputVersion;
  if(platform === 'macos' && version.startsWith('windows-')) throw new Error('Choose a Windows installer for a Windows release.');
  const minimum = String(value.minimum ?? '').trim();
  const notes = String(value.notes ?? '').trim();

@@ -17,7 +17,7 @@ function selectPlatform(next: Platform) {
  setPlatform(next);
  setFile(null);
  if (input.current) input.current.value = '';
- setVersion(next === 'windows' ? '1.0' : '');
+ setVersion(next === 'windows' ? '2.0' : '');
  setMinimum(next === 'windows' ? '11.0' : '15.0');
  setBuild('');
  setSignature('');
@@ -78,7 +78,7 @@ return <div className="admin-shell release-desk">
    <legend>Target platform</legend>
    {(['macos','windows'] as const).map(option => <label key={option}>
     <input name="platform" type="radio" checked={platform===option} onChange={()=>selectPlatform(option)}/>
-    <span>{option==='macos'?'macOS':'Windows'}<small>{option==='macos'?'Apple Silicon · DMG':'x64 · EXE · Version 1.0'}</small></span>
+    <span>{option==='macos'?'macOS':'Windows'}<small>{option==='macos'?'Apple Silicon · DMG':'x64 and ARM64 · EXE'}</small></span>
    </label>)}
   </fieldset>
   {failure && <div className="error-message" role="alert">{failure}</div>}
@@ -86,7 +86,7 @@ return <div className="admin-shell release-desk">
   <div className="admin-grid">
    <form className="upload-panel" onSubmit={publish} aria-label={`Publish a ${platformName} release`}>
     <h2>Publish for {platformName}</h2>
-    <p>{windows?'Upload the Windows 1.0 test installer.':'Upload the installer for Apple Silicon Macs.'}</p>
+    <p>{windows?'Upload the Windows test installer.':'Upload the installer for Apple Silicon Macs.'}</p>
     <input ref={input} type="file" accept={extension} hidden onChange={e=>choose(e.target.files?.[0])}/>
     <button type="button" disabled={busy || !!activating} className={'dropzone '+(drag?'dragging':'')} onClick={()=>input.current?.click()} onDragOver={e=>{e.preventDefault();setDrag(true);}} onDragLeave={()=>setDrag(false)} onDrop={e=>{e.preventDefault();setDrag(false);if(!busy&&!activating)choose(e.dataTransfer.files[0]);}}>
       <FileArchive size={27}/><strong>{file?file.name:`Choose a ${platformName} installer`}</strong><span>{file?size(file.size):`Drop a ${extension} file here or browse · up to 2 GB`}</span>

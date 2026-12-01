@@ -48,7 +48,7 @@ export default function Home() {
           <a className="product-primary" href={download}><ArrowDown size={18}/> {platform === 'windows' ? 'Get Iris for Windows' : platform === 'macos' ? 'Get Iris for Mac' : 'Get Iris'}</a>
           <a href="#features">Explore Iris <ArrowRight size={16}/></a>
         </div>
-        <p className="product-platforms">macOS 15+ on Apple Silicon <span>·</span> <a href="/windows">Windows 1.0 test edition</a></p>
+        <p className="product-platforms">macOS 15+ on Apple Silicon <span>·</span> <a href="/windows">Windows test edition</a></p>
       </div>
       <div className="product-character" ref={character}>
         <div className="product-avatar" role="img" aria-label="Iris’s floating avatar">

@@ -9,7 +9,7 @@ const macSteps=[
  {icon:Sparkles,title:'Make it yours',detail:'Choose your AI connection, personality and permissions. Future Mac updates live in Settings → Updates.'},
 ];
 const windowsSteps=[
- {icon:HardDrive,title:'Open the installer',detail:'Open Iris-Windows-1.0-Setup.exe on your Windows 11 x64 PC.'},
+ {icon:HardDrive,title:'Open the installer',detail:'Open the Iris Windows setup file on your Windows 11 PC (x64 or ARM64).'},
  {icon:FolderOpen,title:'Install Iris',detail:'Follow the setup steps and choose your installation folder.'},
  {icon:Sparkles,title:'Make it yours',detail:'Connect an OpenAI or Gemini API key, or use a local model through LM Studio.'},
 ];
@@ -17,7 +17,7 @@ export default function Download(){
  const platform=usePlatform(),primary=platform??'macos',mac=useRelease('macos'),windows=useRelease('windows');
  const current=primary==='macos'?mac:windows,other=primary==='macos'?windows:mac;
  const name=primary==='macos'?'macOS':'Windows',otherName=primary==='macos'?'Windows':'macOS';
- const filename=(os:string,version:string)=>os==='windows'?'Iris-Windows-1.0-Setup.exe':`Iris-${version}.dmg`;
+ const filename=(os:string,version:string)=>os==='windows'?`Iris-Windows-${version}-Setup.exe`:`Iris-${version}.dmg`;
  const steps=primary==='macos'?macSteps:windowsSteps;
  return <><Nav/><main className="iris-download section">
   <section className="download-hero" aria-labelledby="download-title">
@@ -25,12 +25,12 @@ export default function Download(){
     <p>On your desktop or floating beside your work. Iris is there when you need it.</p>
     <div className="download-action">
      {current.value?<><a className="button dark" href={current.value.url} download={filename(primary,current.value.version)}><ArrowDown size={18} aria-hidden="true"/>Download for {name}</a>
-      <p className="download-meta">Iris {current.value.version} · {primary==='macos'?'Apple Silicon · macOS':'Windows x64 · Windows'} {current.value.minimum}+ · {size(current.value.size)}</p>
+      <p className="download-meta">Iris {current.value.version} · {primary==='macos'?'Apple Silicon · macOS':'Windows x64 and ARM64 · Windows'} {current.value.minimum}+ · {size(current.value.size)}</p>
      </>:<p role="status">{current.error?`${name} download details couldn’t load. Refresh to try again.`:'Getting the current release…'}</p>}
-     {primary==='windows'&&<p className="download-edition">Windows 1.0 is an unsigned test edition. <a href="/windows">See compatibility &amp; setup</a>.</p>}
+     {primary==='windows'&&<p className="download-edition">Windows {current.value?.version} is an unsigned test edition. <a href="/windows">See compatibility &amp; setup</a>.</p>}
     </div>
     <div className="download-other"><span>Need the other version?</span>{other.value?<a href={other.value.url} download={filename(primary==='macos'?'windows':'macos',other.value.version)}>Download for {otherName}<ArrowDown size={14} aria-hidden="true"/></a>:<span role="status">{other.error?`${otherName} download is temporarily unavailable.`:`Loading ${otherName} download…`}</span>}
-     {primary==='macos'&&other.value&&<small>Windows 1.0 · unsigned test edition</small>}
+     {primary==='macos'&&other.value&&<small>Windows {other.value.version} · unsigned test edition</small>}
     </div>
     <a className="text-link download-history" href={`/releases?platform=${primary}`}>Release notes &amp; older versions<ArrowUpRight size={15} aria-hidden="true"/></a>
    </div>
