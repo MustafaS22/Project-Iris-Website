@@ -1,0 +1,24 @@
+// Plain Cloudflare Workers deployment (no ChatGPT/Codex hosting needed).
+// Run `npm run build` first, then `npx wrangler deploy --config wrangler.deploy.jsonc`.
+// Fill database_id after `npx wrangler d1 create iris-website`. Secrets are never stored here:
+//   npx wrangler secret put GOOGLE_CLIENT_SECRET --config wrangler.deploy.jsonc
+//   npx wrangler secret put SESSION_SECRET --config wrangler.deploy.jsonc
+{
+  "name": "iris-website",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "dist/client" },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "iris-website", "database_id": "REPLACE_AFTER_D1_CREATE", "migrations_dir": "drizzle" }
+  ],
+  "r2_buckets": [
+    { "binding": "BUCKET", "bucket_name": "iris-installers" }
+  ],
+  "vars": {
+    "ADMIN_EMAIL": "REPLACE_WITH_ADMIN_GOOGLE_EMAIL",
+    "GOOGLE_CLIENT_ID": "REPLACE_WITH_GOOGLE_CLIENT_ID",
+    "GOOGLE_REDIRECT_URI": "https://REPLACE_WITH_SITE_HOST/auth/google/callback"
+  }
+}

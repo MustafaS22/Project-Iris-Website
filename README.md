@@ -50,6 +50,25 @@ npm run build
 
 The site uses React and Vinext on a Cloudflare Worker. **D1** stores release records and **R2** serves installers. For a separate deployment, start with the [hosting example](.openai/hosting.example.json) and supply your own Google OAuth client, admin email, and session secret as server settings. Production credentials and installer binaries are excluded from this repository. Older static downloads and the iPhone preview need their own assets or URLs.
 
+## Deploy on your own Cloudflare account
+
+No ChatGPT or Codex hosting is needed. From a clean checkout:
+
+```sh
+npm ci
+cp .openai/hosting.example.json .openai/hosting.json   # build-time file only
+npm run build
+npx wrangler login
+npx wrangler d1 create iris-website                      # copy database_id into wrangler.deploy.jsonc
+npx wrangler r2 bucket create iris-installers
+npx wrangler d1 migrations apply iris-website --remote --config wrangler.deploy.jsonc
+npx wrangler secret put SESSION_SECRET --config wrangler.deploy.jsonc
+npx wrangler secret put GOOGLE_CLIENT_SECRET --config wrangler.deploy.jsonc
+npx wrangler deploy --config wrangler.deploy.jsonc
+```
+
+Set `ADMIN_EMAIL`, `GOOGLE_CLIENT_ID` and `GOOGLE_REDIRECT_URI` in the `vars` block of `wrangler.deploy.jsonc`. In the Google Cloud OAuth client, add the same redirect URI (`https://<site host>/auth/google/callback`). The shipped macOS app still points at its original site address for updates and voice; moving those needs a Mac release.
+
 ## Project links
 
 [Report a website issue](https://github.com/MustafaS22/Project-Iris-Website/issues) · [Source manifest](SOURCE_MANIFEST.json) · [Source sync](tools/sync-source.py)
