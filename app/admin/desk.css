@@ -1,16 +1,29 @@
-.release-desk{background:#111213;color:#f6f1e9;min-height:100vh}
-.release-desk .admin-main{max-width:1150px;margin:auto}
-.release-desk .admin-heading h1{font-size:clamp(38px,5vw,56px);letter-spacing:-.055em;margin:0 0 7px}
-.release-desk .upload-panel,.release-desk .release-panel{background:#1b1c1e;border:1px solid #3b3936;border-radius:13px}
-.release-desk .admin-grid{align-items:start}
+/* Release desk: the aluminium studio with the lights down. */
+.release-desk{min-height:100vh;color:var(--on-glass);background:radial-gradient(90% 50% at 50% -10%,#1d1f24,rgba(29,31,36,0) 70%),var(--glass)}
+.release-desk h1,.release-desk h2,.release-desk h3,.release-desk strong{color:#fff}
+.release-desk p{color:var(--on-glass-2)}
+.release-desk :focus-visible{outline-color:var(--peach)}
+.release-desk .admin-heading h1{font-size:clamp(38px,5vw,56px)}
+.release-desk .text-link{color:var(--on-glass);text-decoration-color:#4a4e57}
+.release-desk .text-link:hover{text-decoration-color:var(--peach)}
+.release-desk .button:not(.dark){background:linear-gradient(#fdfdfd,#e4e6e9);color:var(--ink)}
+.release-desk .button.dark{background:linear-gradient(#f6d8b8,var(--peach));border-color:var(--peach-2);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px -16px rgba(242,201,160,.5)}
+.release-desk .button.dark:hover{background:linear-gradient(#f9e1c7,#f4cfaa)}
+.release-desk .tag{background:var(--peach);color:var(--ink)}
 .desk-platforms{display:flex;flex-wrap:wrap;gap:10px;margin:23px 0;padding:0;border:0;min-width:0}
-.desk-platforms legend{font-weight:750;margin-bottom:10px}
-.desk-platforms label{display:flex;align-items:center;gap:10px;min-width:170px;padding:10px 14px;border:1px solid #494745;border-radius:9px;cursor:pointer;font-size:14px;font-weight:700}
-.desk-platforms label:has(input:checked){background:#30261d;border-color:#d5a975}.desk-platforms input{accent-color:#eac294}.desk-platforms label small{display:block;color:#c4b7a7;font-size:11px;font-weight:500;margin-top:3px}
-.release-desk .dropzone{background:#242326;border-color:#615348;color:#eee0d0}.release-desk .dropzone.dragging{background:#3b3228}
-.release-desk .admin-grid input,.release-desk .admin-grid textarea{background:#131415;border-color:#5c5147}
-.desk-current{padding:13px 14px;margin:14px 0 22px;border-left:2px solid #eac294;background:#252320;display:grid;gap:4px}
-.desk-current span,.release-desk .release-panel h3{color:#c6b9a9;font-size:13px}
-.desk-history{max-height:520px;overflow:auto;overscroll-behavior:contain}.desk-history .admin-release{gap:12px}
-.release-desk .release-panel .text-link{display:flex;margin-top:20px}.desk-preview{margin-top:15px}
+.desk-platforms legend{font-weight:700;margin-bottom:10px;color:#fff}
+.desk-platforms label{display:flex;align-items:center;gap:10px;min-width:170px;padding:11px 14px;border:1px solid var(--glass-line);border-radius:12px;background:#0d0e10;cursor:pointer;font-size:14px;font-weight:700;transition:border-color .2s,background .2s}
+.desk-platforms label:has(input:checked){background:#1b1611;border-color:var(--peach)}
+.desk-platforms input{accent-color:var(--peach)}
+.desk-platforms label small{display:block;color:var(--on-glass-2);font-size:12px;font-weight:500;margin-top:3px}
+.desk-current{display:grid;gap:4px;margin:14px 0 22px;padding:13px 16px;border:1px solid var(--glass-line);border-radius:12px;background:#101114}
+.desk-current span,.release-desk .release-panel h3{color:var(--on-glass-2);font-size:13px}
+.desk-history{max-height:520px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#3a3d45 transparent}.desk-history .admin-release{gap:12px}
+.release-desk .release-panel .text-link{display:flex;margin-top:20px}
+.desk-preview{margin-top:15px}
+.update-signing-fields{margin:20px 0;padding:18px;min-width:0;border:1px solid var(--glass-line);border-radius:14px}
+.update-signing-fields legend{padding:0 7px;font-size:14px;font-weight:650;color:#fff}
+.update-signing-fields .form-hint{margin:0 0 16px}
+.update-signing-fields .form-row{margin-bottom:0}
+.pending-uploads{margin-top:24px}
 @media(max-width:490px){.desk-platforms label{min-width:0;flex:1}.release-desk .admin-release .quiet-button{font-size:11px}}

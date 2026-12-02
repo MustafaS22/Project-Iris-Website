@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: Iris",
+  "extensions": {
+    "colorMeta": {
+      "aluminium-highlight": { "role": "neutral", "displayName": "Aluminium Highlight", "canonical": "#f6f7f8", "cssVar": "--al-0", "tonalRamp": ["#0d0d0f", "#34373c", "#565a61", "#b4b8be", "#cdd0d4", "#dfe1e4", "#eaebed", "#f6f7f8"] },
+      "aluminium": { "role": "neutral", "displayName": "Aluminium", "canonical": "#eaebed", "cssVar": "--al-1", "tonalRamp": ["#0d0d0f", "#34373c", "#565a61", "#b4b8be", "#cdd0d4", "#dfe1e4", "#eaebed", "#f6f7f8"] },
+      "aluminium-recess": { "role": "neutral", "displayName": "Aluminium Recess", "canonical": "#dfe1e4", "cssVar": "--al-2", "tonalRamp": ["#0d0d0f", "#34373c", "#565a61", "#b4b8be", "#cdd0d4", "#dfe1e4", "#eaebed", "#f6f7f8"] },
+      "aluminium-edge": { "role": "neutral", "displayName": "Aluminium Edge", "canonical": "#cdd0d4", "cssVar": "--al-3", "tonalRamp": ["#0d0d0f", "#34373c", "#565a61", "#b4b8be", "#cdd0d4", "#dfe1e4", "#eaebed", "#f6f7f8"] },
+      "aluminium-shadow": { "role": "neutral", "displayName": "Aluminium Shadow", "canonical": "#b4b8be", "cssVar": "--al-4", "tonalRamp": ["#0d0d0f", "#34373c", "#565a61", "#b4b8be", "#cdd0d4", "#dfe1e4", "#eaebed", "#f6f7f8"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0d0d0f", "cssVar": "--ink", "tonalRamp": ["#0d0d0f", "#34373c", "#565a61", "#b4b8be", "#cdd0d4", "#dfe1e4", "#eaebed", "#f6f7f8"] },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#34373c", "cssVar": "--ink-2", "tonalRamp": ["#0d0d0f", "#34373c", "#565a61", "#b4b8be", "#cdd0d4", "#dfe1e4", "#eaebed", "#f6f7f8"] },
+      "ink-muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#565a61", "cssVar": "--ink-3", "tonalRamp": ["#0d0d0f", "#34373c", "#565a61", "#b4b8be", "#cdd0d4", "#dfe1e4", "#eaebed", "#f6f7f8"] },
+      "glass": { "role": "neutral", "displayName": "Space-Black Glass", "canonical": "#0b0b0c", "cssVar": "--glass", "tonalRamp": ["#000000", "#0b0b0c", "#101114", "#151619", "#22242a", "#2c2f36", "#a9acb3", "#e8e9eb"] },
+      "glass-raised": { "role": "neutral", "displayName": "Raised Glass", "canonical": "#151619", "cssVar": "--glass-2", "tonalRamp": ["#000000", "#0b0b0c", "#101114", "#151619", "#22242a", "#2c2f36", "#a9acb3", "#e8e9eb"] },
+      "glass-lit": { "role": "neutral", "displayName": "Lit Glass", "canonical": "#22242a", "cssVar": "--glass-3", "tonalRamp": ["#000000", "#0b0b0c", "#101114", "#151619", "#22242a", "#2c2f36", "#a9acb3", "#e8e9eb"] },
+      "glass-line": { "role": "neutral", "displayName": "Glass Line", "canonical": "#2c2f36", "cssVar": "--glass-line", "tonalRamp": ["#000000", "#0b0b0c", "#101114", "#151619", "#22242a", "#2c2f36", "#a9acb3", "#e8e9eb"] },
+      "on-glass": { "role": "neutral", "displayName": "On Glass", "canonical": "#e8e9eb", "cssVar": "--on-glass", "tonalRamp": ["#000000", "#0b0b0c", "#101114", "#151619", "#22242a", "#2c2f36", "#a9acb3", "#e8e9eb"] },
+      "on-glass-muted": { "role": "neutral", "displayName": "On Glass Muted", "canonical": "#a9acb3", "cssVar": "--on-glass-2", "tonalRamp": ["#000000", "#0b0b0c", "#101114", "#151619", "#22242a", "#2c2f36", "#a9acb3", "#e8e9eb"] },
+      "iris-peach": { "role": "primary", "displayName": "Iris Peach", "canonical": "#f2c9a0", "cssVar": "--peach", "glow": "rgba(242,201,160,.55)", "tonalRamp": ["#3a2414", "#5e3c22", "#8a5c36", "#b8834f", "#e0ad7c", "#f2c9a0", "#f6d8b8", "#fbeee0"] },
+      "iris-peach-deep": { "role": "primary", "displayName": "Deep Peach", "canonical": "#e0ad7c", "cssVar": "--peach-2", "tonalRamp": ["#3a2414", "#5e3c22", "#8a5c36", "#b8834f", "#e0ad7c", "#f2c9a0", "#f6d8b8", "#fbeee0"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The single h1 per page; Manrope 800, tight tracking, balanced." },
+      "headline": { "displayName": "Headline", "purpose": "Section heads; sub-pages step down to fixed 28-46px at the same weight." },
+      "title": { "displayName": "Title", "purpose": "Module, caption and card titles; base h3 is 19px." },
+      "lede": { "displayName": "Lede", "purpose": "Short paragraph under a heading, 18-21px, 40-60ch." },
+      "body": { "displayName": "Body", "purpose": "Running text in Soft Ink, 65-72ch max." },
+      "label": { "displayName": "Label", "purpose": "Buttons (15px), chips, scene tabs, small buttons (13px). Sentence case." }
+    },
+    "shadows": [
+      { "name": "edge", "cssVar": "--edge", "value": "inset 0 1px 0 rgba(255,255,255,.85)", "purpose": "Machined top edge on every raised aluminium part; always paired with lift." },
+      { "name": "lift", "cssVar": "--lift", "value": "0 1px 1px rgba(13,13,15,.06), 0 10px 24px -12px rgba(13,13,15,.28)", "purpose": "Resting elevation for buttons, panels, modules, drum arrows." },
+      { "name": "lift-deep", "cssVar": "--lift-deep", "value": "0 2px 4px rgba(13,13,15,.08), 0 30px 60px -28px rgba(13,13,15,.45)", "purpose": "Hover on aluminium buttons; resting shadow for glass stages, dark modules, mobile nav sheet." },
+      { "name": "keycap-skirt", "value": "inset 0 1px 0 rgba(255,255,255,.85), 0 2px 0 #b4b8be, 0 3px 6px -2px rgba(13,13,15,.2)", "purpose": "Keycaps and step icons; collapses to inset 0 1px 2px rgba(13,13,15,.18) when pressed." },
+      { "name": "recess", "value": "inset 0 1px 2px rgba(13,13,15,.08)", "purpose": "Segmented-control tracks and the drafting field." },
+      { "name": "glass-edge", "value": "inset 0 1px 0 rgba(255,255,255,.1)", "purpose": "Top edge on glass stages and dark modules." },
+      { "name": "button-dark", "value": "inset 0 1px 0 rgba(255,255,255,.16), 0 1px 2px rgba(0,0,0,.3), 0 14px 30px -14px rgba(0,0,0,.6)", "purpose": "Primary black glass pill." },
+      { "name": "puck", "value": "inset 0 2px 1px rgba(255,255,255,.2), inset 0 0 0 1px rgba(255,255,255,.05), inset 0 -14px 30px rgba(0,0,0,.7), 0 2px 3px rgba(13,13,15,.25), 0 40px 70px -30px rgba(13,13,15,.65)", "purpose": "Hero puck only, with a separate elliptical contact shadow." },
+      { "name": "peach-glow", "value": "0 0 5px rgba(242,201,160,.55)", "purpose": "Halo on peach eyes and waveform bars inside glass; scales with element size." }
+    ],
+    "motion": [
+      { "name": "ease", "cssVar": "--ease", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "House exponential ease-out for every transition, from an already-visible state." },
+      { "name": "button-lift", "value": "transform .5s, box-shadow .5s on --ease; active .12s", "purpose": "Hover lift 1px, press down 1px and scale .99." },
+      { "name": "keycap-press", "value": "transform .08s, box-shadow .08s", "purpose": "Key travel of 2px." },
+      { "name": "puck-hover", "value": "7s ease-in-out infinite, 10px travel (11s asleep)", "purpose": "Idle float of the puck with a shrinking contact shadow." },
+      { "name": "blink", "value": "6-7s infinite, scaleY .12 for ~4% of the cycle; puck blinks every 2.6-6.4s for 140ms", "purpose": "Iris eye blink." },
+      { "name": "notch-expand", "value": "width/height/border-radius .7s on --ease; panel fades in after .18s", "purpose": "Notch module opening." },
+      { "name": "reduced-motion", "value": "animation and transition durations .001ms, single iteration", "purpose": "prefers-reduced-motion freezes the puck (eyes centred), flattens the drum, stops loops." }
+    ],
+    "breakpoints": [
+      { "name": "desk-compact", "value": "490px" },
+      { "name": "phone", "value": "640px" },
+      { "name": "bench-single", "value": "680px" },
+      { "name": "nav-collapse", "value": "860px" },
+      { "name": "stack", "value": "980px" }
+    ],
+    "textures": [
+      { "name": "brushed", "cssVar": "--brushed", "value": "SVG fractalNoise baseFrequency 0.0035 0.9, fixed full-page at opacity .22, mix-blend-mode multiply", "purpose": "Brushed aluminium grain over the whole light ground." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Black glass pill for the main download action.",
+      "html": "<button class=\"ds-btn-primary\">Download for Mac</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid #000;background:linear-gradient(#26272b,#0b0b0c 55%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:-.01em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(0,0,0,.3),0 14px 30px -14px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1),background .3s}.ds-btn-primary:hover{transform:translateY(-1px);background:linear-gradient(#303136,#121214 55%)}.ds-btn-primary:active{transform:translateY(1px) scale(.99);transition-duration:.12s}.ds-btn-primary:focus-visible{outline:2px solid #0d0d0f;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Machined aluminium pill with a lit top edge.",
+      "html": "<button class=\"ds-btn-secondary\">Show original</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid #cdd0d4;background:linear-gradient(#fbfbfc,#e6e8eb);color:#0d0d0f;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:-.01em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 1px rgba(13,13,15,.06),0 10px 24px -12px rgba(13,13,15,.28);transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s cubic-bezier(.16,1,.3,1)}.ds-btn-secondary:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 4px rgba(13,13,15,.08),0 30px 60px -28px rgba(13,13,15,.45)}.ds-btn-secondary:active{transform:translateY(1px) scale(.99);transition-duration:.12s}.ds-btn-secondary:focus-visible{outline:2px solid #0d0d0f;outline-offset:3px}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Glass pill with a peach label.",
+      "html": "<span class=\"ds-tag\">Latest</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#0b0b0c;color:#f2c9a0;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:12px;font-weight:650;white-space:nowrap}"
+    },
+    {
+      "name": "Keycap",
+      "kind": "custom",
+      "refersTo": "keycap",
+      "description": "Physical key with a solid skirt; presses down 2px.",
+      "html": "<span class=\"ds-kbd\"><kbd>&#8984;</kbd><kbd>Space</kbd></span>",
+      "css": ".ds-kbd{display:inline-flex;gap:6px;align-items:center}.ds-kbd kbd{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:8px;background:linear-gradient(#fdfdfd,#e4e6e9);border:1px solid #cdd0d4;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 0 #b4b8be,0 3px 6px -2px rgba(13,13,15,.2);font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:13px;font-weight:600;color:#0d0d0f;transition:transform .08s,box-shadow .08s,background .08s}.ds-kbd kbd:active{transform:translateY(2px);background:linear-gradient(#e4e6e9,#d8dbdf);box-shadow:inset 0 1px 2px rgba(13,13,15,.18),0 0 0 #b4b8be}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "nav",
+      "refersTo": "segmented-control",
+      "description": "Recessed aluminium track; the active segment rises as a lit pill.",
+      "html": "<div class=\"ds-seg\" role=\"group\"><button aria-current=\"true\">Desktop</button><button>Notch</button><button>Floating</button></div>",
+      "css": ".ds-seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:#dfe1e4;border:1px solid #cdd0d4;box-shadow:inset 0 1px 2px rgba(13,13,15,.08)}.ds-seg button{padding:7px 13px;border:0;border-radius:999px;background:none;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:13px;font-weight:600;color:#565a61;cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}.ds-seg button:hover{color:#0d0d0f}.ds-seg button[aria-current=true]{background:linear-gradient(#fff,#eef0f2);color:#0d0d0f;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 3px rgba(13,13,15,.15)}.ds-seg button:focus-visible{outline:2px solid #0d0d0f;outline-offset:3px}"
+    },
+    {
+      "name": "Module",
+      "kind": "card",
+      "refersTo": "module",
+      "description": "Aluminium bench unit holding a live demo.",
+      "html": "<article class=\"ds-module\"><h3>Every shortcut, one key away.</h3><p>Press the keys to try them.</p></article>",
+      "css": ".ds-module{display:flex;flex-direction:column;gap:20px;padding:26px;border-radius:26px;background:linear-gradient(#f6f7f8,#e6e8ea);border:1px solid #cdd0d4;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 1px rgba(13,13,15,.06),0 10px 24px -12px rgba(13,13,15,.28);color:#0d0d0f}.ds-module h3{margin:0;font-family:Manrope,'Helvetica Neue',sans-serif;font-size:22px;font-weight:750;letter-spacing:-.025em;line-height:1.3}.ds-module p{margin:-14px 0 0;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:15px;color:#34373c}"
+    },
+    {
+      "name": "Dark Module",
+      "kind": "card",
+      "refersTo": "module-dark",
+      "description": "Space-black glass unit for anything that is Iris; peach lives here.",
+      "html": "<article class=\"ds-module-dark\"><h3>Talk, and hear it back.</h3><p>Ask out loud and Iris answers.</p><div class=\"ds-eyes\"><i></i><i></i></div></article>",
+      "css": ".ds-module-dark{display:flex;flex-direction:column;gap:20px;padding:26px;border-radius:26px;background:radial-gradient(120% 90% at 50% 0%,#22242a,#0b0b0c 72%);border:1px solid #000;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 4px rgba(13,13,15,.08),0 30px 60px -28px rgba(13,13,15,.45);color:#e8e9eb}.ds-module-dark h3{margin:0;color:#fff;font-family:Manrope,'Helvetica Neue',sans-serif;font-size:22px;font-weight:750;letter-spacing:-.025em}.ds-module-dark p{margin:-14px 0 0;color:#a9acb3;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:15px}.ds-eyes{display:flex;gap:8px}.ds-eyes i{width:7px;height:16px;border-radius:9px;background:#f2c9a0;box-shadow:0 0 6px rgba(242,201,160,.55)}"
+    },
+    {
+      "name": "Desk Input",
+      "kind": "input",
+      "refersTo": "input-desk",
+      "description": "Text field on the glass release desk; focus ring turns peach.",
+      "html": "<label class=\"ds-desk-field\">Version<input placeholder=\"2.1.19\"></label>",
+      "css": ".ds-desk-field{display:flex;flex-direction:column;gap:8px;padding:20px;background:#0b0b0c;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:13px;font-weight:600;color:#e8e9eb}.ds-desk-field input{width:100%;padding:12px;border-radius:10px;border:1px solid #3a3d45;background:#0d0e10;color:#fff;font:inherit;font-size:14px;font-weight:400}.ds-desk-field input::placeholder{color:#8d9098}.ds-desk-field input:focus-visible{outline:2px solid #f2c9a0;outline-offset:3px}"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Frosted aluminium bar with a black glass notch cut at top centre.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-brand\">Iris</span><span class=\"ds-notch\"><i></i><i></i></span><span class=\"ds-links\"><a href=\"#\">Releases</a><a href=\"#\">iPhone</a></span></nav>",
+      "css": ".ds-nav{position:relative;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:linear-gradient(rgba(246,247,248,.9),rgba(234,235,237,.86));border-bottom:1px solid #cdd0d4;box-shadow:inset 0 -1px 0 rgba(255,255,255,.6),0 6px 20px -16px rgba(13,13,15,.35)}.ds-brand{font-family:Manrope,'Helvetica Neue',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.04em;color:#0d0d0f}.ds-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:156px;height:27px;background:#0b0b0c;border-radius:0 0 15px 15px;display:flex;align-items:center;justify-content:center;gap:7px}.ds-notch i{width:4px;height:9px;border-radius:9px;background:#f2c9a0;box-shadow:0 0 5px rgba(242,201,160,.55)}.ds-links{display:flex;gap:26px;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:14px;font-weight:550}.ds-links a{color:#34373c;text-decoration:none;transition:color .2s}.ds-links a:hover{color:#0d0d0f}.ds-links a:focus-visible{outline:2px solid #0d0d0f;outline-offset:3px;border-radius:6px}"
+    },
+    {
+      "name": "Iris Puck",
+      "kind": "custom",
+      "refersTo": "puck",
+      "description": "Iris's body in space-black glass with glowing peach eyes; the signature object.",
+      "html": "<button class=\"ds-puck\" aria-label=\"Iris\"><span><i></i><i></i></span></button>",
+      "css": ".ds-puck{display:flex;align-items:center;justify-content:center;width:200px;aspect-ratio:1.18;border:0;border-radius:31%;cursor:pointer;background:radial-gradient(85% 65% at 50% 0%,#33363c 0%,#141518 48%,#0b0b0c 75%);box-shadow:inset 0 2px 1px rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.05),inset 0 -14px 30px rgba(0,0,0,.7),0 2px 3px rgba(13,13,15,.25),0 40px 70px -30px rgba(13,13,15,.65);transition:transform .7s cubic-bezier(.16,1,.3,1)}.ds-puck span{display:flex;gap:26px;filter:drop-shadow(0 0 7px rgba(242,201,160,.55))}.ds-puck i{display:block;width:24px;height:54px;border-radius:99px;background:#f2c9a0;transition:height .45s cubic-bezier(.16,1,.3,1)}.ds-puck:hover i{height:44px}.ds-puck:active{transform:scale(1.07,.88);transition-duration:.12s}.ds-puck:focus-visible{outline:3px solid #0d0d0f;outline-offset:8px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Aluminium Studio",
+    "overview": "Iris is shown as a physical object that lives on a Mac, not a chatbot in a browser tab. Every page is a machined bench of pale anodised aluminium under soft daylight, with a faint brushed grain multiplied over the whole ground. On that bench sits one object made of a different material: space-black glass, the Iris puck, with two peach eyes. Everything that belongs to Iris itself (the puck, the notch, the dark modules, screenshots, the footer, the release desk) is cut from that glass. Everything that belongs to the page is aluminium.\n\nThe system is restrained in colour and generous in material. There is almost no hue: a cool grey aluminium ramp, a near-black ink, a black glass ramp, and a single warm accent that only ever appears as light inside the glass. Depth comes from machining, not from colour: a bright 1px top edge, a soft drop shadow beneath, recessed wells, raised keycaps, a dial with a conic brushed face, and a notch cut out of the nav bar.\n\nType is confident and tight. Manrope at 800 with negative tracking carries every heading; the system sans carries everything you read. Motion is one exponential ease-out applied to things that are already visible: the puck hovers, blinks, tracks the pointer, smiles, squashes and sleeps; the screenshot drum turns on scroll and drag; keycaps press down.",
+    "keyCharacteristics": [
+      "Two materials only: brushed aluminium for the page, space-black glass for Iris.",
+      "One accent, Iris peach, that glows and never fills aluminium.",
+      "Machined edges: a 1px white top edge plus a soft, low, diffuse shadow on every raised aluminium part.",
+      "Pills for actions, generously rounded rectangles for containers, a notch for identity.",
+      "Manrope 800 with tight tracking for display; system sans for reading.",
+      "Motion from an already-visible state on `cubic-bezier(.16,1,.3,1)`; reduced motion freezes everything."
+    ],
+    "rules": [
+      { "name": "The Glass-Only Glow Rule", "body": "Peach lives inside black glass. It never fills, tints or borders an aluminium surface, and it is never used for text on aluminium.", "section": "colors" },
+      { "name": "The No-Hue Ground Rule", "body": "The page itself has no colour. Aluminium greys and ink carry all structure; if a surface needs emphasis, it changes material (to glass), not hue.", "section": "colors" },
+      { "name": "The Tight Display Rule", "body": "Manrope headings are always 750–800 weight with negative tracking (-0.02em to -0.04em). Never set Manrope light or at default tracking.", "section": "typography" },
+      { "name": "The Native Reading Rule", "body": "Paragraphs, labels, buttons and form text use the system sans. Manrope appears outside headings only for the brand mark, step numbers, readouts and short strong labels.", "section": "typography" },
+      { "name": "The Machined Edge Rule", "body": "Every raised aluminium part carries both Edge and Lift. A surface with one and not the other reads as a sticker, not a part.", "section": "elevation" },
+      { "name": "The Press-Down Rule", "body": "Hover lifts by 1px and deepens the shadow; active presses down 1px and scales to .99 in 120ms. Depth responds to the hand.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** build every new surface from the two materials: aluminium (`aluminium` ground, `aluminium-highlight` raised) for the page, glass (`glass` to `glass-lit`) for anything that is Iris or shows Iris.",
+      "**Do** pair Edge with Lift on every raised aluminium part, and use Lift Deep for hover and for glass stages.",
+      "**Do** keep peach inside glass, and switch focus rings to peach whenever the region is glass.",
+      "**Do** use pills (999px) for actions and 22–28px radii for containers.",
+      "**Do** set headings in Manrope 750–800 with -0.02em to -0.04em tracking and body in the system sans at 16px/1.6.",
+      "**Do** animate on `cubic-bezier(.16,1,.3,1)` from an already-visible state, and freeze loops, the puck and the drum under `prefers-reduced-motion`.",
+      "**Do** show real Iris screenshots in glass frames, and label illustrative demos as illustrations.",
+      "**Do** use tabular numerals for versions, sizes, dates and step numbers."
+    ],
+    "donts": [
+      "**Don't** put peach on an aluminium surface as a fill, border, tint or text colour.",
+      "**Don't** introduce a second accent hue, a purple or blue gradient hero, or coloured section backgrounds.",
+      "**Don't** wrap real screenshots in laptop mockups; the glass frame is the device. (The illustrative iPhone story frame is a glass object, not a screenshot holder.)",
+      "**Don't** use large hard offset shadows or flat borderless cards; outside the keycap skirt, depth is soft and machined.",
+      "**Don't** set uppercase, widely tracked labels or eyebrow lines above headings.",
+      "**Don't** lay out features as a row of three identical cards; use the bench of varied machined modules.",
+      "**Don't** set Manrope at light weights or loose tracking."
+    ]
+  }
+}

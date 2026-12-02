@@ -8,11 +8,10 @@ export default function IPhone() {
   return <><Nav/><main className="iphone-page section">
     <section className="phone-intro" aria-labelledby="phone-title">
       <div>
-        <p className="phone-eyebrow">IRIS FOR IPHONE · PREVIEW 1.1</p>
-        <h1 id="phone-title">One press.<br/><span>A familiar face.</span></h1>
+                <h1 id="phone-title">One press.<br/><span>A familiar face.</span></h1>
         <p className="phone-lede">Call Iris with your Action Button. Speak your mind, get a hand, then let it slip quietly away.</p>
         <div className="phone-actions"><a className="button dark" href={ipa} download><ArrowDown size={18}/> Download iPhone IPA</a><a className="text-link" href="#install">How to install <ArrowDown size={15}/></a></div>
-        <p className="phone-fine">iOS 18+ · Unsigned device build for sideloading<br/>Not an App Store or TestFlight download. Use Sideloadly or AltStore with a Mac or PC and your own Apple account.</p>
+        <p className="phone-fine">Iris for iPhone · Preview 1.1 · iOS 18+ · Unsigned device build for sideloading<br/>Not an App Store or TestFlight download. Use Sideloadly or AltStore with a Mac or PC and your own Apple account.</p>
       </div>
       <div className="phone-story" aria-label="Illustration of Iris’s active Dynamic Island session">
         <div className="phone-island"><Face small/><span>Listening</span><AudioLines size={19}/></div>
@@ -29,14 +28,13 @@ export default function IPhone() {
       <article><Sparkles/><h3>Quiet until you need it.</h3><p>A Live Activity shows session status in the Dynamic Island and on the Lock Screen, then ends. No always-on microphone or permanent Island decoration.</p></article>
     </section>
     <section className="phone-guide" id="install" aria-labelledby="install-title">
-      <div className="phone-guide-heading"><p className="phone-eyebrow">THE NO-TESTFLIGHT ROUTE</p><h2 id="install-title">Make room for Iris.</h2><p>No paid Apple Developer membership is needed for personal sideloading. Downloading an IPA in Safari does <strong>not</strong> install it: your sideloader must sign it for your iPhone.</p></div>
+      <div className="phone-guide-heading"><h2 id="install-title">Make room for Iris.</h2><p>No paid Apple Developer membership is needed for personal sideloading. Downloading an IPA in Safari does <strong>not</strong> install it: your sideloader must sign it for your iPhone.</p></div>
       <div className="phone-install-routes" aria-label="Installation methods">
         <a href="#sideloadly"><strong>Sideloadly</strong><span>Fewer steps for a first install</span></a>
         <a href="#altstore"><strong>AltStore Classic</strong><span>Manage apps from your iPhone</span></a>
         <a href="#xcode-install"><strong>Xcode</strong><span>Build from source on a Mac</span></a>
       </div>
       <section id="sideloadly" className="phone-install-method" aria-labelledby="sideloadly-title">
-        <p className="phone-eyebrow">SIMPLER FIRST-INSTALL OPTION</p>
         <h3 id="sideloadly-title">Drag, drop, meet Iris.</h3>
         <p>Sideloadly installs the IPA from your computer, without first installing an app store on your iPhone. This is the shorter route to try first; installation of this Iris build on a physical phone is still unverified.</p>
         <ol className="phone-steps">
@@ -48,7 +46,7 @@ export default function IPhone() {
         </ol>
         <p className="phone-method-note">No computer available? There is no verified computer-free installation route for this unsigned Iris build. Adding the Iris website to your Home Screen only bookmarks the website; it does not install the native assistant or its Dynamic Island extension.</p>
       </section>
-      <div id="altstore" className="phone-install-method-heading"><p className="phone-eyebrow">ALTERNATIVE · ALTSTORE CLASSIC</p><h3>Prefer managing apps on your phone?</h3><p>Use the original AltStore route instead. Its initial setup still needs AltServer on a computer.</p></div>
+      <div id="altstore" className="phone-install-method-heading"><h3>Or use AltStore Classic, and manage apps on your phone.</h3><p>Use the original AltStore route instead. Its initial setup still needs AltServer on a computer.</p></div>
       <ol className="phone-steps">
         <li><span>01</span><div><h3>Set up AltStore Classic</h3><p>Install <a href="https://altstore.io/">AltServer from the official AltStore website ↗</a> on your computer. Follow its <a href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos">Mac guide</a> or <a href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows">Windows guide</a>. Use Classic, not PAL, for importing this IPA.</p></div></li>
         <li><span>02</span><div><h3>Connect and trust your iPhone</h3><p>Connect by cable, unlock the phone, and trust your computer when prompted. Install AltStore through AltServer using your own Apple account. Follow its instructions for Wi-Fi sync, trusting your developer profile, and Developer Mode. Enter account credentials only in the official tool or Apple’s prompts—never on the Iris website.</p></div></li>
@@ -69,7 +67,7 @@ export default function IPhone() {
         <details><summary>Where does my information go?</summary><p>Provider API keys are stored separately in iPhone Keychain. Chat, recent conversation and checked connection excerpts go directly to the selected provider, Google or OpenAI. Gemini speech sends the text to read aloud to Google. Recognition may process audio with Apple. Calendar and Reminders are only read from checked calendars/lists. Contacts and files are chosen individually. The Island shows status, not private answer text.</p></details>
       </div>
     </section>
-    <section className="phone-release" id="releases"><div><p className="phone-eyebrow">IPHONE RELEASE</p><h2>Preview 1.1</h2><p>Built by AriZe · iOS 18+ · ARM64 · Unsigned, for re-signing.<br/>No Apple signing identity or personal provisioning profile is included.</p></div><div className="phone-release-links"><a className="button dark" href={ipa} download><ArrowDown size={17}/> Download IPA</a><a className="text-link" href={source} download>Xcode source <ArrowDown size={15}/></a><a className="text-link" href="/releases/iphone/SHA256SUMS.txt">Verify checksums <ArrowUpRight size={15}/></a></div></section>
+    <section className="phone-release" id="releases"><div><h2>Preview 1.1</h2><p>Built by AriZe · iOS 18+ · ARM64 · Unsigned, for re-signing.<br/>No Apple signing identity or personal provisioning profile is included.</p></div><div className="phone-release-links"><a className="button dark" href={ipa} download><ArrowDown size={17}/> Download IPA</a><a className="text-link" href={source} download>Xcode source <ArrowDown size={15}/></a><a className="text-link" href="/releases/iphone/SHA256SUMS.txt">Verify checksums <ArrowUpRight size={15}/></a></div></section>
     <p className="phone-sources">Previous iPhone release: <a href="/releases/iphone/Iris-iPhone-1.0.ipa" download>1.0 IPA</a> · <a href="/releases/iphone/Iris-iPhone-1.0-source.zip" download>1.0 source</a></p>
     <p className="phone-sources">Setup references: <a href="https://support.apple.com/en-in/guide/shortcuts/apdfea15680b/ios">Apple Action Button guide</a> · <a href="https://support.apple.com/en-euro/guide/iphone/iph28f50d10d/ios">Apple Dynamic Island guide</a> · <a href="https://faq.altstore.io/altstore-classic/app-ids">AltStore App ID limits</a></p>
   </main><Footer/></>;
