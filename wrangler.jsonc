@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "iris",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "iris-releases", "database_id": "573438df-d1d9-4d0d-8eaf-618016e35983", "migrations_dir": "drizzle" }
+  ],
+  "vars": { "GITHUB_REPO": "MustafaS22/Project-Iris", "GITHUB_RELEASE_TAG": "iris-downloads" }
+}

@@ -5,9 +5,9 @@
 <p align="center">The public home for Iris, from the interactive tour to the latest download.</p>
 
 <p align="center">
-  <a href="https://projectiris.lovelyabbey.chatgpt.site/"><strong>Visit the website</strong></a> ·
-  <a href="https://projectiris.lovelyabbey.chatgpt.site/download">Downloads</a> ·
-  <a href="https://projectiris.lovelyabbey.chatgpt.site/releases">Release notes</a> ·
+  <a href="https://iris.relay-mustafas22.workers.dev/"><strong>Visit the website</strong></a> ·
+  <a href="https://iris.relay-mustafas22.workers.dev/download">Downloads</a> ·
+  <a href="https://iris.relay-mustafas22.workers.dev/releases">Release notes</a> ·
   <a href="https://github.com/MustafaS22/Project-Iris">App source</a>
 </p>
 
@@ -48,7 +48,22 @@ node --experimental-strip-types tests/appcast.mjs
 npm run build
 ```
 
-The site uses React and Vinext on a Cloudflare Worker. **D1** stores release records and **R2** serves installers. For a separate deployment, start with the [hosting example](.openai/hosting.example.json) and supply your own Google OAuth client, admin email, and session secret as server settings. Production credentials and installer binaries are excluded from this repository. Older static downloads and the iPhone preview need their own assets or URLs.
+The site uses React and Vinext on a Cloudflare Worker at https://iris.relay-mustafas22.workers.dev. **D1** (`iris-releases`) stores release records and **R2** (`iris-releases`) serves installers. Configuration is in `wrangler.jsonc`.
+
+```sh
+npm run deploy                     # build and deploy the Worker
+npm run db:migrate                 # apply D1 migrations
+npx wrangler secret put NAME       # ADMIN_EMAIL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET, FISH_API_KEY, FISH_SECONDARY_API_KEY, FISH_VOICE_ID
+```
+
+Publish a release from the terminal (the `/admin` release desk does the same in the browser):
+
+```sh
+node scripts/publish-release.mjs --platform macos --file Iris-2.1.18.dmg --version 2.1.18 --notes "What changed" --updater updater.json
+node scripts/publish-release.mjs --platform windows --file Iris-Windows-1.1-Setup.exe --version 1.1 --notes "What changed"
+```
+
+Production credentials and installer binaries are excluded from this repository. The preview DMG and iPhone IPAs under `public/releases` are copied in locally before deploying.
 
 ## Project links
 
