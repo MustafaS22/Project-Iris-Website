@@ -1,6 +1,7 @@
 {
   "files": {
     ".gitignore": "a0e0c730b733f075798be83a2b2404bd658e1ff72a2536ff88bf417669f738ca",
+    ".impeccable/design-full.md": "72250e0d00ee33ddc7604bbbad9b2d612c9113b1898bca323ca6e5c3d67d3b14",
     ".impeccable/design.json": "c0ba335aa68420b9933a70dacd26ee742d92bb64211b5a05071b4dfd1fd0c9dd",
     ".impeccable/mocks/.gitignore": "e2674ddf40c47e07f53ff3eb45cadc1da3f1b961d4aa44d0eafb985c3b34b150",
     ".impeccable/questions/.gitignore": "e2674ddf40c47e07f53ff3eb45cadc1da3f1b961d4aa44d0eafb985c3b34b150",
@@ -13,8 +14,8 @@
     ".npmrc": "a3909ac0447c469fda12c57374993be70f47ce73e49fd3124678c7c047f2214d",
     ".openai/hosting.example.json": "cd8e82eb3456cd98505ae7bf8e6b5e640efc13929c43e50ff436097f305be59e",
     "AGENTS.md": "b5bf2cc2dbdff023e1cd23a407d1531065abe7feafcb6d1e7df4aa08c17b832f",
-    "DESIGN.md": "72250e0d00ee33ddc7604bbbad9b2d612c9113b1898bca323ca6e5c3d67d3b14",
-    "PRODUCT.md": "f58f99542f963c1749f4fb6e03d98bc9bb44ddcef5548bf3458b02179cfc63b4",
+    "DESIGN.md": "be38c50ea65b7c7e8f6bbda147629dd553046b60a0e25a71667ec12664f24463",
+    "PRODUCT.md": "40437fff35a21381fadde625e68c22a8279775b06387055267c2a8889699cfd1",
     "README.md": "e805960243274150892f53b76a09cc14bf5a2736b9b1ae915f424466960e9abc",
     "app/admin/desk.css": "97559861878710f20d8644e9db1d184978b295af1b0af2fefc23d87260e6ec65",
     "app/admin/page.tsx": "9a1925e92970eda04d436b635bd1d54c6ccebab3e439ece784d1a1053fd20c4d",
