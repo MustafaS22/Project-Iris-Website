@@ -26,7 +26,12 @@ export async function uploadAsset(name: string, body: ReadableStream, size: numb
  const piping = body.pipeTo(stream.writable);
  const response = await fetch(`${UPLOADS}/repos/${env.GITHUB_REPO}/releases/${id}/assets?name=${encodeURIComponent(name)}`, { method: 'POST', headers: headers({ 'Content-Type': contentType, 'Content-Length': String(size) }), body: stream.readable });
  await piping.catch(() => {});
- if (response.status !== 201) throw new Error('GitHub did not accept the installer (HTTP ' + response.status + ').');
+ if (response.status !== 201) {
+  const text = await response.text().catch(() => '');
+  let detail = text.slice(0, 200);
+  try { detail = (JSON.parse(text) as { message?: string }).message ?? detail; } catch {}
+  throw new Error('GitHub did not accept the installer (HTTP ' + response.status + (detail ? ': ' + detail : '') + ').');
+ }
  const asset = await response.json() as { id: number, size: number, browser_download_url: string };
  if (asset.size !== size) { await deleteAsset(asset.id); throw new Error('Upload part size did not match. Please retry.'); }
  return { assetId: asset.id, url: asset.browser_download_url };

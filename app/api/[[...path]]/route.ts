@@ -89,5 +89,5 @@ async function handle(request:Request) {
 }
 export async function GET(request:Request){try{return await handle(request);}catch{return json({error:'This service is temporarily unavailable. Please try again.'},503);}}
 export const HEAD=GET;
-async function write(request:Request){try{return await handle(request);}catch(error){return json({error:error instanceof Error&&/Enter |Choose |Release notes|Request is too large|Unexpected token/.test(error.message)?error.message:'The update could not finish. Your current download was kept. Try again.'},400);}}
+async function write(request:Request){try{return await handle(request);}catch(error){console.error('Release desk request failed:',error);return json({error:error instanceof Error&&/Enter |Choose |Release notes|Request is too large|Unexpected token|GitHub/.test(error.message)?error.message:'The update could not finish. Your current download was kept. Try again.'},400);}}
 export const POST=write;export const PUT=write;export const DELETE=write;
