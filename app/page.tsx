@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { Footer, Nav, size, useRelease } from './components';
+import { ArrowDown, ArrowRight } from 'lucide-react';
+import { Footer, Meta, Nav, SendToMac, size, useIsPhone, useRelease } from './components';
 import { usePlatform } from './use-platform';
 import { ProductTour } from './product-tour';
 import { IrisPuck } from './iris-puck';
@@ -13,6 +13,7 @@ export default function Home() {
   const platform = usePlatform();
   const windows = platform === 'windows';
   const release = useRelease(windows ? 'windows' : 'macos');
+  const phone = useIsPhone();
   const [animated, setAnimated] = useState(false);
   useEffect(() => {
     const query = matchMedia('(prefers-reduced-motion: reduce)');
@@ -29,17 +30,16 @@ export default function Home() {
   return <><Nav/><main className="home">
     <section className="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Meet Iris.<br/>It lives on your {device}.</h1>
-      <p className="hero-lede">An AI assistant for your {device}. Ask a question, work through a file, or get help on your screen. Iris is a shortcut away.</p>
+      <p className="hero-lede">An AI assistant one shortcut away. Get a lecture slide explained, quiz yourself before an exam, or tidy an email without leaving the app you’re in.</p>
       <div className="hero-actions">
-        <a className="button dark hero-download" href={r ? r.url : `/download${platform ? `?platform=${platform}` : ''}`} download={file}>
+        {phone ? <SendToMac/> : <a className="button dark hero-download" href={r ? r.url : `/download${platform ? `?platform=${platform}` : ''}`} download={file}>
           <ArrowDown size={18} aria-hidden="true"/> Download for {windows ? 'Windows' : 'Mac'}
-        </a>
-        <a className="text-link" href="#features">See it work <ArrowRight size={16} aria-hidden="true"/></a>
+        </a>}
+        {phone ? <a className="text-link" href="/iphone">Try the iPhone preview <ArrowRight size={16} aria-hidden="true"/></a> : <a className="text-link" href="#features">See it work <ArrowRight size={16} aria-hidden="true"/></a>}
       </div>
       <p className="hero-meta" aria-live="polite">
-        {r ? <><span className="nowrap">Iris {r.version}</span> · <span className="nowrap">{windows ? 'Windows 11 · x64 and ARM64' : `macOS ${r.minimum}+ · Apple Silicon`}</span> · <span className="nowrap">{size(r.size)}</span></>
+        {r ? <Meta items={[`Iris ${r.version}`, windows ? 'Windows 11' : `macOS ${r.minimum}+`, windows ? 'x64 and ARM64' : 'Apple Silicon', size(r.size), !windows && <a href="/download#first-open">Not Apple-notarized</a>]}/>
           : release.error ? <>Release details didn’t load. <a href="/download">Open downloads</a>.</> : <>Checking the latest version…</>}
-        {!windows && <> · <a className="nowrap" href="/windows">Windows test edition</a></>}
       </p>
       <IrisPuck animated={animated}/>
     </section>
@@ -61,21 +61,32 @@ export default function Home() {
         <a className="text-link" href="/privacy">Read about privacy <ArrowRight size={16} aria-hidden="true"/></a>
       </div>
       <div className="install">
-        <h3>Install Iris</h3>
-        <p>Signed Mac updates arrive inside the app, under Settings → Updates.</p>
+        <h3>Also on</h3>
         <ul className="install-list">
-          <li><a href="/download?platform=macos"><span><strong>Mac</strong>macOS 15+ on Apple Silicon</span><ArrowDown size={18} aria-hidden="true"/></a></li>
           <li><a href="/iphone"><span><strong>iPhone</strong>Preview companion, sideloaded</span><ArrowRight size={18} aria-hidden="true"/></a></li>
           <li><a href="/windows"><span><strong>Windows</strong>Unsigned test edition</span><ArrowRight size={18} aria-hidden="true"/></a></li>
         </ul>
-        <p className="install-note">The Mac build is not Apple-notarized, so macOS may ask you to confirm it in Privacy &amp; Security.</p>
+        <p className="install-note">Signed Mac updates arrive inside the app, under Settings → Updates.</p>
       </div>
     </section>
 
-    <nav className="more" aria-label="More about Iris">
-      <a href="/releases">Release notes <ArrowRight size={16} aria-hidden="true"/></a>
-      <a href="https://github.com/MustafaS22/Project-Iris">Source on GitHub <ArrowUpRight size={16} aria-hidden="true"/></a>
-      <a href="#hero-title">Back to top <ArrowRight size={16} className="up" aria-hidden="true"/></a>
-    </nav>
+    <section className="faq-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions, answered.</h2>
+      <div className="faq">
+        <details><summary>Is Iris free?</summary><p>Iris is free to download. Answers come from the AI provider you choose, and providers set their own prices and free allowances. A local model in LM Studio runs on your Mac with no provider bill.</p></details>
+        <details><summary>Do I need an API key?</summary><p>For most providers, yes. Create a key in your provider’s dashboard and paste it into Iris during setup. OpenRouter lets you sign in instead, and LM Studio needs no key at all.</p></details>
+        <details><summary>What can Iris see on my screen?</summary><p>Only what you allow. Screen guidance uses macOS permissions you grant and the app you select. You can review or remove access in System Settings and inside Iris at any time.</p></details>
+        <details><summary>What leaves my Mac?</summary><p>Conversations and imported knowledge are stored on your Mac. When you ask a question, the relevant conversation and the context you approve go to your chosen provider. <a href="/privacy">Read the privacy page</a>.</p></details>
+        <details><summary>Why does macOS warn me when I first open it?</summary><p>This build is signed for updates but not Apple-notarized. If macOS blocks it, open System Settings → Privacy &amp; Security and click Open Anyway.</p></details>
+        <details><summary>Which Macs does it run on?</summary><p>Macs with Apple Silicon running macOS {r?.minimum ?? '15'} or later.</p></details>
+      </div>
+    </section>
+
+    <section className="cta-band" aria-labelledby="cta-title">
+      <span className="cta-eyes" aria-hidden="true"><i/><i/></span>
+      <h2 id="cta-title">Iris is a shortcut away.</h2>
+      {phone ? <SendToMac className="button hero-download"/> : <a className="button hero-download" href={r ? r.url : '/download'} download={file}><ArrowDown size={18} aria-hidden="true"/> Download for {windows ? 'Windows' : 'Mac'}</a>}
+      <p>{r ? <Meta items={[`Iris ${r.version}`, windows ? 'Windows 11' : `macOS ${r.minimum}+`, !windows && 'Apple Silicon', !windows && <a href="/download#first-open">Not Apple-notarized</a>, <a href="/releases">Release notes</a>]}/> : <a href="/releases">Release notes</a>}</p>
+    </section>
   </main><Footer/></>;
 }

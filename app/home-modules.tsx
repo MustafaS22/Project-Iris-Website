@@ -23,23 +23,29 @@ function NotchModule() {
     seen.observe(el);
     return () => { seen.disconnect(); clearTimeout(timer); };
   }, []);
+  // The shortcut only works while the tile is on screen.
   useEffect(() => {
+    const el = screen.current;
+    if (!el) return;
+    let inView = false;
+    const watch = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; });
+    watch.observe(el);
     const key = (event: KeyboardEvent) => {
+      if (!inView) return;
       if (event.ctrlKey && event.altKey && event.code === 'Space') { event.preventDefault(); setOpen(o => !o); }
       if (event.key === 'Escape') setOpen(false);
     };
     addEventListener('keydown', key);
-    return () => removeEventListener('keydown', key);
+    return () => { watch.disconnect(); removeEventListener('keydown', key); };
   }, []);
   return <article className="module dark module-notch">
     <div className="screen" ref={screen} data-open={open || undefined}>
       <span className="menubar" aria-hidden="true"><b/><b/><b/><b/><i/><i/></span>
-      <span className="screen-window one" aria-hidden="true"><span className="lights"><i/><i/><i/></span><b/><b/><b/></span>
-      <span className="screen-window two" aria-hidden="true"><span className="lights"><i/><i/><i/></span><b/><b/></span>
+      <img className="screen-shot" src="/images/tour/library.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" draggable={false}/>
       <button type="button" className="notch" aria-expanded={open} aria-label={open ? 'Close the Iris notch' : 'Open the Iris notch'} onClick={() => setOpen(!open)}>
         <Eyes/>
         <span className="notch-panel" aria-hidden={!open}>
-          <span className="notch-field">Ask Iris anything…</span>
+          <span className="notch-field">Ask Iris…</span>
           <span className="notch-tools"><Paperclip size={15}/><ImageIcon size={15}/><Mic size={15}/></span>
         </span>
       </button>
@@ -95,13 +101,15 @@ const shortcuts = [
   { keys: ['⌃', '⌥', 'Space'], codes: ['Control', 'Alt', 'Space'], label: 'Open the notch' },
   { keys: ['⌃', '⌥', 'F'], codes: ['Control', 'Alt', 'KeyF'], label: 'Talk to floating Iris' },
   { keys: ['⌃', '⌥', 'T'], codes: ['Control', 'Alt', 'KeyT'], label: 'Type to floating Iris' },
-  { keys: ['Right ⌘', 'Right ⌘'], codes: ['MetaRight', 'MetaRight'], label: 'Double-tap to draft' },
+  { keys: ['Right ⌘ ×2'], codes: ['MetaRight'], label: 'Double-tap to draft' },
   { keys: ['Esc'], codes: ['Escape'], label: 'Dismiss' },
 ];
 
 /** Keycaps press down when you press the same keys. */
 function Keycaps() {
   const [down, setDown] = useState<Set<string>>(new Set());
+  const [touch, setTouch] = useState(false);
+  useEffect(() => setTouch(matchMedia('(hover: none)').matches), []);
   useEffect(() => {
     const name = (e: KeyboardEvent) => e.key === 'Control' ? 'Control' : e.key === 'Alt' ? 'Alt' : e.code;
     const press = (e: KeyboardEvent) => setDown(d => new Set(d).add(name(e)));
@@ -111,7 +119,7 @@ function Keycaps() {
     return () => { removeEventListener('keydown', press); removeEventListener('keyup', lift); removeEventListener('blur', clear); };
   }, []);
   return <article className="module module-keys">
-    <div className="module-copy"><h3>A shortcut away.</h3><p>Iris’s default shortcuts. Try them here, and change any of them in Settings.</p></div>
+    <div className="module-copy"><h3>A shortcut away.</h3><p>{touch ? 'Iris’s default shortcuts. Press them on your Mac, and change any of them in Settings.' : 'Iris’s default shortcuts. Try them here, and change any of them in Settings.'}</p></div>
     <dl className="shortcut-list">
       {shortcuts.map(s => <div key={s.label}><dt className="kbd">{s.keys.map((k, i) => <kbd key={i} data-down={down.has(s.codes[i]) || undefined}>{k}</kbd>)}</dt><dd>{s.label}</dd></div>)}
     </dl>
@@ -136,7 +144,7 @@ function FloatingModule() {
   };
   return <article className="module dark module-float">
     <div className="desk" ref={area}>
-      <div className="desk-window" aria-hidden="true"><span className="lights"><i/><i/><i/></span><b/><b/><b/><b/></div>
+      <img className="desk-window" src="/images/tour/drafting.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" draggable={false}/>
       <button type="button" className="float-iris" aria-label="Floating Iris. Drag it, or use the arrow keys to move it." style={{ left: `${pos.x * 100}%`, top: `${pos.y * 100}%` }}
         onPointerDown={drag}
         onKeyDown={e => { const d = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, -.07], ArrowDown: [0, .07] }[e.key]; if (d) { e.preventDefault(); place(pos.x + d[0], pos.y + d[1]); } }}>

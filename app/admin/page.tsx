@@ -63,8 +63,7 @@ return <div className="admin-shell release-desk">
  <header className="admin-nav"><Brand/><a href="/">View website <ArrowUpRight size={15}/></a></header>
  {!session?.authenticated ? <main className="admin-login">
   <Face/><h1>Release desk</h1><p>Sign in with the AriZe administrator account to publish Iris installers.</p>
-  {!session && !failure ? <p role="status"><LoaderCircle className="spin"/> Checking sign-in…</p> : <a className="button dark google-button" href="/auth/google" target="_top">Continue with Google <ArrowUpRight size={15}/></a>}
-  {session && !session.configured && <p>Google sign-in needs to be configured on the server.</p>}
+  {!session && !failure ? <p role="status"><LoaderCircle className="spin"/> Checking sign-in…</p> : session && !session.configured ? <p className="admin-notice" role="status">Google sign-in isn’t configured on the server yet.</p> : <a className="button dark google-button" href="/auth/google" target="_top">Continue with Google <ArrowUpRight size={15}/></a>}
   {failure && <p className="error-message" role="alert">{failure}</p>}
  </main> : <main className="admin-main">
   <div className="admin-heading"><div><h1>Release desk</h1><p>Publish installers and manage the current download for each platform.</p></div>
