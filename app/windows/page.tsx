@@ -22,7 +22,7 @@ export default function Windows(){
   <p>Shortcuts are fixed for now. There is no macOS-style menu-bar icon on Windows.</p>
   <h2>What differs from the Mac</h2>
   <p>OpenAI-compatible providers, Gemini and local models such as LM Studio are supported. Not in Windows yet: screen capture for the model to see, drafting into other apps, general computer control (Iris can open apps you pick), MCP servers and account connectors, specialist agents, document and website creation, a system tray icon, and in-app updates. Generated commands are never run as arbitrary shell code.</p>
-  <p>macOS is Iris’s primary platform. The Windows test edition is frozen at 1.0, and no further Windows updates are planned for now.</p>
+  <p>macOS is Iris’s primary platform. Iris for Windows 2.0 is in progress, and Windows features arrive as they are built and checked.</p>
   <p><a className="text-link" href="/download?platform=windows">All downloads <ArrowRight size={16} aria-hidden="true"/></a></p>
  </main><Footer/></>;
 }

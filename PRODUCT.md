@@ -33,7 +33,7 @@ Success: a visitor understands Iris's character and practical abilities, and dow
 - Updates: signed in-app updates through Sparkle; the appcast is served at /api/appcast.
 - Hosting: Cloudflare Worker at https://iris.relay-mustafas22.workers.dev. Release records live in D1; installers are GitHub Release assets (MustafaS22/Project-Iris, tag iris-downloads). Web desk uploads are capped at 95 MB by the Cloudflare free plan; larger installers go through scripts/publish-release.mjs.
 - Admin: the release desk uses Google sign-in for the designated AriZe administrator only.
-- Windows edition: frozen at Windows 1.0, an unsigned test edition and a subset of the Mac app. iPhone: an unsigned preview for sideloading.
+- Windows edition: an unsigned test edition and a subset of the Mac app. Windows 2.0 is in progress (owner, December 2026). iPhone: an unsigned preview for sideloading.
 
 ## Capabilities and Constraints
 

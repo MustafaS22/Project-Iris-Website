@@ -61,6 +61,5 @@ export function IrisPuck({ animated }: { animated: boolean }) {
       <span className="puck-eyes" aria-hidden="true"><i/><i/></span>
       <span className="puck-zz" aria-hidden="true"><b>z</b><b>z</b><b>z</b></span>
     </button>
-    <span className="puck-shadow" aria-hidden="true"/>
   </div>;
 }

@@ -23,7 +23,10 @@ export default function Home() {
     return () => query.removeEventListener('change', sync);
   }, []);
 
-  const device = windows ? 'PC' : 'Mac';
+  // Mac visitors (and the first paint, before detection) see Mac; everyone else sees computer.
+  const mac = platform === 'macos' || platform === undefined;
+  const device = mac ? 'Mac' : 'computer';
+  const label = mac ? 'Download for Mac' : windows ? 'Download for Windows' : 'Download Iris';
   const r = release.value;
   const file = r ? (windows ? `Iris-Windows-${r.version}-Setup.exe` : `Iris-${r.version}.dmg`) : undefined;
 
@@ -32,8 +35,8 @@ export default function Home() {
       <h1 id="hero-title">Meet Iris.<br/>It lives on your {device}.</h1>
       <p className="hero-lede">An AI assistant one shortcut away. Get a lecture slide explained, quiz yourself before an exam, or tidy an email without leaving the app you’re in.</p>
       <div className="hero-actions">
-        {phone ? <SendToMac/> : <a className="button dark hero-download" href={r ? r.url : `/download${platform ? `?platform=${platform}` : ''}`} download={file}>
-          <ArrowDown size={18} aria-hidden="true"/> Download for {windows ? 'Windows' : 'Mac'}
+        {phone ? <SendToMac/> : <a className="button dark hero-download" href={r && (mac || windows) ? r.url : `/download${platform ? `?platform=${platform}` : ''}`} download={mac || windows ? file : undefined}>
+          <ArrowDown size={18} aria-hidden="true"/> {label}
         </a>}
         {phone ? <a className="text-link" href="/iphone">Try the iPhone preview <ArrowRight size={16} aria-hidden="true"/></a> : <a className="text-link" href="#features">See it work <ArrowRight size={16} aria-hidden="true"/></a>}
       </div>
@@ -85,7 +88,7 @@ export default function Home() {
     <section className="cta-band" aria-labelledby="cta-title">
       <span className="cta-eyes" aria-hidden="true"><i/><i/></span>
       <h2 id="cta-title">Iris is a shortcut away.</h2>
-      {phone ? <SendToMac className="button hero-download"/> : <a className="button hero-download" href={r ? r.url : '/download'} download={file}><ArrowDown size={18} aria-hidden="true"/> Download for {windows ? 'Windows' : 'Mac'}</a>}
+      {phone ? <SendToMac className="button hero-download"/> : <a className="button hero-download" href={r && (mac || windows) ? r.url : '/download'} download={mac || windows ? file : undefined}><ArrowDown size={18} aria-hidden="true"/> {label}</a>}
       <p>{r ? <Meta items={[`Iris ${r.version}`, windows ? 'Windows 11' : `macOS ${r.minimum}+`, !windows && 'Apple Silicon', !windows && <a href="/download#first-open">Not Apple-notarized</a>, <a href="/releases">Release notes</a>]}/> : <a href="/releases">Release notes</a>}</p>
     </section>
   </main><Footer/></>;

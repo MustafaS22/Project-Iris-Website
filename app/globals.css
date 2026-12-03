@@ -17,7 +17,7 @@
  color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.6;background:radial-gradient(120% 60% at 50% -10%,#fbfbfc 0%,rgba(251,251,252,0) 60%),var(--al-1);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--brushed);opacity:.22;mix-blend-mode:multiply}
 a{color:inherit;text-decoration:none}
@@ -59,7 +59,7 @@ p a,li a{text-decoration:underline;text-decoration-color:var(--al-4);text-underl
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
 
 /* Nav: a machined bar with a notch cut at top centre */
-.nav-wrap{position:sticky;top:0;z-index:30;background:linear-gradient(rgba(246,247,248,.9),rgba(234,235,237,.86));-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--al-3);box-shadow:inset 0 -1px 0 rgba(255,255,255,.6),0 6px 20px -16px rgba(13,13,15,.35)}
+.nav-wrap{position:relative;z-index:30;background:linear-gradient(rgba(246,247,248,.9),rgba(234,235,237,.86));-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--al-3);box-shadow:inset 0 -1px 0 rgba(255,255,255,.6),0 6px 20px -16px rgba(13,13,15,.35)}
 .nav{position:relative;height:64px;max-width:1280px;margin:auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between}
 .nav-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:156px;height:27px;background:var(--glass);border-radius:0 0 15px 15px;display:flex;align-items:center;justify-content:center;gap:7px;padding-top:1px}
 .nav-notch::before,.nav-notch::after{content:"";position:absolute;top:0;width:9px;height:9px;background:radial-gradient(circle at 100% 100%,transparent 8.5px,var(--glass) 9px)}
@@ -98,10 +98,12 @@ footer :focus-visible{outline-color:var(--peach)}
 .iris-download{padding-top:72px}
 .download-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
 .download-copy>.iris-face{margin-bottom:30px}
+.download-copy h1{font-size:clamp(40px,5.2vw,76px)}
+.download-meta{max-width:100%}
 .download-copy>p{font-size:19px;margin-top:22px;max-width:44ch}
 .download-action{margin-top:34px;display:grid;gap:12px;justify-items:start}
 .download-meta{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}.download-meta a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
-.download-setup li{scroll-margin-top:96px}
+.download-setup li:target{background:linear-gradient(var(--al-1),transparent);border-radius:16px}
 .download-edition{font-size:14px}
 .download-other{margin-top:26px;padding-top:22px;border-top:1px solid var(--al-3);display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;color:var(--ink-3)}
 .download-other a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
@@ -193,7 +195,7 @@ footer :focus-visible{outline-color:var(--peach)}
 .phone-install-routes button:hover{background:rgba(255,255,255,.5)}
 .phone-install-routes button[aria-selected=true]{background:linear-gradient(#fff,#eef0f2);box-shadow:var(--edge),0 1px 3px rgba(13,13,15,.12)}
 .phone-install-routes strong{font-family:var(--display);font-size:17px}.phone-install-routes span{font-size:13px;color:var(--ink-3)}
-.phone-install-method{margin-top:40px;scroll-margin-top:90px}
+.phone-install-method{margin-top:40px}
 .phone-install-method>h3,.phone-install-method-heading h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em}
 .phone-install-method>p,.phone-install-method-heading p{margin-top:12px;max-width:60ch}
 .phone-method-note{margin-top:20px;font-size:14px;color:var(--ink-3);max-width:66ch}
